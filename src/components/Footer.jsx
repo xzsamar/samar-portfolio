@@ -2,62 +2,61 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-zinc-800 py-10 mt-20">
+    <footer
+      className="bg-black border-t border-white/6"
+      style={{ fontFamily: "'Syne', sans-serif" }}
+    >
+      <div className="max-w-6xl mx-auto px-8 py-14">
 
-      <div className="max-w-6xl mx-auto px-8">
-
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-
+        <div className="flex flex-col md:flex-row justify-between items-center gap-8">
           <div>
-
-            <h3 className="font-semibold text-lg">
+            <h3 className="font-black text-white tracking-tight text-lg mb-2">
               Samar Ahmed
             </h3>
-
-            <p className="text-zinc-500 mt-2">
+            <p
+              className="text-white/28 text-xs tracking-wider"
+              style={{ fontFamily: "'Space Mono', monospace" }}
+            >
               Full Stack Developer & AI Enthusiast
             </p>
-
           </div>
 
-          <div className="flex gap-5">
-
+          <div className="flex gap-6">
             <a
               href="https://github.com/xzsamar"
               target="_blank"
               rel="noreferrer"
-              className="hover:text-blue-400 transition"
+              className="text-white/22 hover:text-white transition-colors"
             >
-              <FaGithub size={22} />
+              <FaGithub size={18} />
             </a>
-
             <a
               href="https://www.linkedin.com/in/samar-ahmed009/"
               target="_blank"
               rel="noreferrer"
-              className="hover:text-blue-400 transition"
+              className="text-white/22 hover:text-white transition-colors"
             >
-              <FaLinkedin size={22} />
+              <FaLinkedin size={18} />
             </a>
-
           </div>
-
         </div>
 
-        <div className="mt-8 pt-8 border-t border-zinc-800 flex flex-col md:flex-row justify-between gap-4">
-
-          <p className="text-zinc-500 text-sm">
+        <div className="mt-10 pt-8 border-t border-white/6 flex flex-col md:flex-row justify-between gap-4">
+          <p
+            className="text-white/18 text-xs"
+            style={{ fontFamily: "'Space Mono', monospace" }}
+          >
             © 2026 Samar Ahmed. All rights reserved.
           </p>
-
-          <p className="text-zinc-500 text-sm">
+          <p
+            className="text-white/18 text-xs"
+            style={{ fontFamily: "'Space Mono', monospace" }}
+          >
             Designed & Developed by Samar Ahmed
           </p>
-
         </div>
 
       </div>
-
     </footer>
   );
 }

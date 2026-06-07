@@ -1,171 +1,127 @@
 import { motion } from "framer-motion";
 
+const techStack = ["React", "Node.js", "MongoDB", "Java", "Python", "AI / ML"];
+
+const stats = [
+  { num: "5+",   label: "Projects" },
+  { num: "2",    label: "Internships" },
+  { num: "3",    label: "Certifications" },
+  { num: "2026", label: "Graduate" },
+];
+
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden">
+    <section
+      className="min-h-screen flex items-center bg-white relative"
+      style={{ fontFamily: "'Syne', sans-serif" }}
+    >
+      <div className="max-w-6xl mx-auto px-6 md:px-8 w-full pt-32 pb-24">
 
-      {/* Background Glow */}
-
-      <div className="absolute top-40 left-10 md:left-20 w-72 h-72 bg-blue-500/20 blur-[120px] rounded-full"></div>
-
-      <div className="absolute bottom-20 right-10 md:right-20 w-72 h-72 bg-purple-500/10 blur-[120px] rounded-full"></div>
-
-      <div className="max-w-6xl mx-auto px-6 md:px-8 w-full pt-24 md:pt-28">
-
+        {/* Eyebrow */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          style={{ display: "flex", alignItems: "center", gap: "1rem", marginBottom: "4rem" }}
         >
+          <span style={{ width: "2.5rem", height: "1px", background: "rgba(0,0,0,0.25)", flexShrink: 0 }} />
+          <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "0.7rem", letterSpacing: "0.25em", textTransform: "uppercase", color: "rgba(0,0,0,0.38)" }}>
+            Full Stack Developer · AI Builder
+          </span>
+        </motion.div>
 
-          <p className="text-blue-400 mb-4 tracking-[0.2em] text-sm font-medium">
-            FULL STACK DEVELOPER • AI BUILDER
-          </p>
+        {/* Name */}
+        <motion.h1
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.2 }}
+          style={{ fontSize: "clamp(3.8rem,10vw,8.5rem)", fontWeight: 900, lineHeight: 0.92, letterSpacing: "-0.04em", color: "#000", marginBottom: "3rem" }}
+        >
+          Samar<br />Ahmed
+        </motion.h1>
 
-          <h1 className="text-5xl sm:text-6xl md:text-8xl font-bold tracking-tight">
-            Samar Ahmed
-          </h1>
+        {/* Subtitle */}
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.35 }}
+          style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "clamp(1rem,2.2vw,1.3rem)", color: "rgba(0,0,0,0.42)", maxWidth: "520px", lineHeight: 1.85, fontWeight: 300, marginBottom: "3.5rem" }}
+        >
+          Building scalable web applications and AI-powered software
+          that solves real-world problems.
+        </motion.p>
 
-          <h2 className="text-2xl sm:text-3xl md:text-5xl text-zinc-400 mt-6 max-w-4xl leading-tight">
-            Building scalable web applications and
-            AI-powered software solutions.
-          </h2>
+        {/* Buttons */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.5 }}
+          style={{ display: "flex", flexWrap: "wrap", gap: "1rem", marginBottom: "3.5rem" }}
+        >
+          <a
+            href="#projects"
+            style={{ background: "#000", color: "#fff", padding: "1rem 2.2rem", borderRadius: "999px", fontSize: "0.85rem", fontWeight: 600, letterSpacing: "0.05em", textDecoration: "none", transition: "background 0.2s", border: "1px solid #000", display: "inline-block" }}
+            onMouseOver={e => e.currentTarget.style.background = "rgba(0,0,0,0.75)"}
+            onMouseOut={e => e.currentTarget.style.background = "#000"}
+          >
+            View Projects
+          </a>
+          <a
+            href="/Samar_Ahmed_Resume.pdf"
+            download
+            style={{ background: "transparent", color: "#000", padding: "1rem 2.2rem", borderRadius: "999px", fontSize: "0.85rem", fontWeight: 600, letterSpacing: "0.05em", textDecoration: "none", border: "1px solid rgba(0,0,0,0.2)", display: "inline-block", transition: "all 0.2s" }}
+            onMouseOver={e => { e.currentTarget.style.background = "#000"; e.currentTarget.style.color = "#fff"; e.currentTarget.style.borderColor = "#000"; }}
+            onMouseOut={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#000"; e.currentTarget.style.borderColor = "rgba(0,0,0,0.2)"; }}
+          >
+            Download Resume
+          </a>
+        </motion.div>
 
-          <p className="mt-8 text-zinc-500 text-base md:text-lg max-w-2xl leading-relaxed">
-            Computer Engineering graduate passionate about
-            Full Stack Development, Artificial Intelligence,
-            and real-time systems. Focused on building impactful
-            software that solves real-world problems.
-          </p>
-
-          {/* Buttons */}
-
-          <div className="flex flex-wrap gap-4 mt-10">
-
-            <a
-              href="#projects"
-              className="
-                bg-blue-500
-                hover:bg-blue-600
-                transition
-                px-6
-                py-3
-                rounded-xl
-                font-medium
-              "
+        {/* Tech Chips */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.65 }}
+          style={{ display: "flex", flexWrap: "wrap", gap: "0.65rem", marginBottom: "4rem" }}
+        >
+          {techStack.map((t) => (
+            <span
+              key={t}
+              style={{ fontFamily: "'Space Mono', monospace", padding: "0.5rem 1.2rem", borderRadius: "999px", border: "1px solid rgba(0,0,0,0.12)", fontSize: "0.72rem", color: "rgba(0,0,0,0.38)", letterSpacing: "0.05em", cursor: "default" }}
             >
-              View Projects
-            </a>
+              {t}
+            </span>
+          ))}
+        </motion.div>
 
-            <a
-              href="/Samar_Ahmed_Resume.pdf"
-              download
-              className="
-                border
-                border-zinc-700
-                hover:border-zinc-500
-                transition
-                px-6
-                py-3
-                rounded-xl
-                font-medium
-              "
-            >
-              Download Resume
-            </a>
-
-          </div>
-
-          {/* Tech Badges */}
-
-          <div className="flex flex-wrap gap-3 mt-12">
-
-            {[
-              "React",
-              "Node.js",
-              "MongoDB",
-              "Java",
-              "Python",
-              "AI/ML",
-            ].map((tech) => (
-              <span
-                key={tech}
-                className="
-                  px-4
-                  py-2
-                  rounded-full
-                  bg-zinc-900
-                  border
-                  border-zinc-800
-                  text-sm
-                  text-zinc-400
-                "
-              >
-                {tech}
-              </span>
-            ))}
-
-          </div>
-
-          {/* Stats */}
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-16">
-
-            <div>
-              <h3 className="text-3xl font-bold">5+</h3>
-              <p className="text-zinc-500">Projects</p>
+        {/* Stats */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.8 }}
+          style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: "2rem", borderTop: "1px solid rgba(0,0,0,0.08)", paddingTop: "3rem", maxWidth: "520px" }}
+        >
+          {stats.map((s) => (
+            <div key={s.label}>
+              <div style={{ fontSize: "2rem", fontWeight: 900, color: "#000", letterSpacing: "-0.03em", marginBottom: "0.4rem" }}>
+                {s.num}
+              </div>
+              <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "0.65rem", color: "rgba(0,0,0,0.32)", letterSpacing: "0.15em", textTransform: "uppercase" }}>
+                {s.label}
+              </div>
             </div>
-
-            <div>
-              <h3 className="text-3xl font-bold">2</h3>
-              <p className="text-zinc-500">Internships</p>
-            </div>
-
-            <div>
-              <h3 className="text-3xl font-bold">3</h3>
-              <p className="text-zinc-500">Certifications</p>
-            </div>
-
-            <div>
-              <h3 className="text-3xl font-bold">2026</h3>
-              <p className="text-zinc-500">Graduate</p>
-            </div>
-
-          </div>
-
+          ))}
         </motion.div>
 
       </div>
 
-      {/* Scroll Indicator */}
-
-      <div className="hidden md:block absolute bottom-10 left-1/2 -translate-x-1/2">
-
-        <div
-          className="
-            w-6
-            h-10
-            border
-            border-zinc-600
-            rounded-full
-            flex
-            justify-center
-          "
-        >
-          <div
-            className="
-              w-1
-              h-2
-              bg-zinc-400
-              rounded-full
-              mt-2
-              animate-bounce
-            "
-          />
-        </div>
-
+      {/* Scroll indicator */}
+      <div style={{ position: "absolute", bottom: "2.5rem", left: "50%", transform: "translateX(-50%)", display: "flex", flexDirection: "column", alignItems: "center", gap: "0.6rem" }}>
+        <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "0.6rem", letterSpacing: "0.2em", color: "rgba(0,0,0,0.2)", textTransform: "uppercase" }}>
+          Scroll
+        </span>
+        <div style={{ width: "1px", height: "3.5rem", background: "linear-gradient(to bottom, rgba(0,0,0,0.15), transparent)" }} />
       </div>
-
     </section>
   );
 }
